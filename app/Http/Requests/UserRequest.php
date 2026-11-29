@@ -17,9 +17,14 @@ class UserRequest extends FormRequest
                 'string',
                 'min:2',
                 'max:' . Constants::USERCHARS,
-                Rule::unique(User::class)->ignore($user),
+                Rule::unique(User::class, 'name')->ignore($user),
             ],
-            'email' => ['required', 'email', 'max:254', 'unique:' . User::class . ',email'],
+            'email' => [
+                'required',
+                'email',
+                'max:254',
+                Rule::unique(User::class, 'email')->ignore($user)
+            ],
             'contact_nr' => ['nullable', 'max:' . Constants::PHONECHARS],
             'gender' => ['nullable', 'string'],
             'last_game' => ['nullable', 'date'],

@@ -172,8 +172,8 @@
                     <td class="p-2 text-center" x-show="!edit">{{ $subscriber->games_count }}</td>
                     <td class="whitespace-nowrap p-2" x-show="edit" colspan="7">
                         <form wire:submit="editUserUpdate">
-                            <div class="flex flex-row">
-                                <div>
+                            <div class="flex flex-row items-center">
+                                <div class="mr-2">
                                     <label for="user_edit.name_{{ $subscriber->id }}"></label>
                                     <input
                                         id="user_edit.name_{{ $subscriber->id }}"
@@ -184,7 +184,7 @@
                                         <span class="text-red-700">{{ $message }}</span>
                                     @enderror
                                 </div>
-                                <div>
+                                <div class="mr-2">
                                     <label for="user_edit.email_{{ $subscriber->id }}"></label>
                                     <input
                                         id="user_edit.email_{{ $subscriber->id }}"
@@ -195,7 +195,7 @@
                                         <span class="text-red-700">{{ $message }}</span>
                                     @enderror
                                 </div>
-                                <div>
+                                <div class="mr-2">
                                     <label for="user_edit.contact_{{ $subscriber->id }}"></label>
                                     <input
                                         id="user_edit.contact_{{ $subscriber->id }}"
@@ -206,12 +206,22 @@
                                         <span class="text-red-700">{{ $message }}</span>
                                     @enderror
                                 </div>
-                                <div>
+                                <div class="mr-2">
                                     <x-forms.secondary-button
+                                        class="border-green-600 bg-green-100 text-green-600"
                                         type="submit"
                                         x-on:click="edit = !edit"
                                     >
                                         Update
+                                    </x-forms.secondary-button>
+                                </div>
+                                <div>
+                                    <x-forms.secondary-button
+                                        type="cancel"
+                                        x-on:click="edit = !edit"
+                                        wire:click="resetUser"
+                                    >
+                                        Cancel
                                     </x-forms.secondary-button>
                                 </div>
                             </div>

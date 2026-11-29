@@ -71,9 +71,11 @@ class UserForm extends Form
     public function updateForUsersOverview(): void
     {
         if (session('is_admin')) {
+            $this->validateOnly('contact_nr');
+            $this->validateOnly('email');
             $this->validateOnly('name');
             $this->user->update($this->only(['name', 'contact_nr', 'email']));
         }
-        $this->user->refresh();
+        $this->setUser(new User());
     }
 }

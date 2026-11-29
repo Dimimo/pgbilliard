@@ -107,7 +107,13 @@ class Overview extends Component
     public function editUserUpdate(): void
     {
         $this->user_form->updateForUsersOverview();
+        $this->resetUser();
+    }
+
+    public function resetUser(): void
+    {
         $this->user_form->setUser(new User());
+        $this->user_form->resetErrorBag(['name', 'email', 'contact_nr']);
         $this->loadUsersList();
     }
 }
