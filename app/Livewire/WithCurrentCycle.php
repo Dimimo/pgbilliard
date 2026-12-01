@@ -7,7 +7,11 @@ use Illuminate\Support\Facades\Context;
 
 trait WithCurrentCycle
 {
-    public string $cycle = '';
+    public string $cycle = '' {
+        get {
+            return $this->cycle;
+        }
+    }
     public Season $season;
 
     public function mountWithCurrentCycle(): void
@@ -21,8 +25,4 @@ trait WithCurrentCycle
         return Season::query()->whereCycle($this->cycle)->first();
     }
 
-    public function getCycle()
-    {
-        return $this->cycle;
-    }
 }
