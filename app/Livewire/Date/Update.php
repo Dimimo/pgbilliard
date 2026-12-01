@@ -66,7 +66,7 @@ class Update extends Component
         $this->event->update([$field => $value]);
         $this->updateScores();
         $this->dispatch('refresh-list');
-        (new LogGames())->logEventChanges($this->event, $field);
+        new LogGames()->logEventChanges($this->event, $field);
     }
 
     public function change(string $field, string $action = 'increment'): void
@@ -79,7 +79,7 @@ class Update extends Component
         $this->event->$action($field);
         $this->updateScores();
         $this->dispatch('refresh-list');
-        (new LogGames())->logEventChanges($this->event, $field);
+        new LogGames()->logEventChanges($this->event, $field);
         broadcast(new ScoreEvent($this->event->date->season->id, $this->event->id))->toOthers();
     }
 

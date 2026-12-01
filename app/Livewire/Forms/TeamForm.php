@@ -32,12 +32,12 @@ class TeamForm extends Form
 
     public function rules(): array
     {
-        return (new TeamRequest())->rules();
+        return new TeamRequest()->rules();
     }
 
     public function messages(): array
     {
-        return (new TeamRequest())->messages();
+        return new TeamRequest()->messages();
     }
 
     public function setTeam(Team $team): void

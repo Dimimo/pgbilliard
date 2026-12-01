@@ -29,12 +29,12 @@ class EventForm extends Form
 
     public function rules(): array
     {
-        return (new EventRequest())->rules();
+        return new EventRequest()->rules();
     }
 
     public function messages(): array
     {
-        return (new EventRequest())->messages();
+        return new EventRequest()->messages();
     }
 
     public function setEvent(Event $event): void

@@ -23,7 +23,7 @@ class Schedule extends Component
     {
         $this->season = Season::query()->find(Context::getHidden('season_id'));
         $this->event->loadMissing('games', 'team_1.players', 'team_2.players');
-        $this->format = (new ScheduleManager($this->event))->setFormat();
+        $this->format = new ScheduleManager($this->event)->setFormat();
         $this->switches = $this->collectSwitches(); //$this->event->games()->delete();
     }
 
@@ -55,7 +55,7 @@ class Schedule extends Component
     {
         switch ($specific) {
             case 'choose-format':
-                $this->format = (new ScheduleManager($this->event))->setFormat();
+                $this->format = new ScheduleManager($this->event)->setFormat();
                 $this->switches->put('choose_format', true);
                 break;
 
@@ -81,7 +81,7 @@ class Schedule extends Component
                 break;
 
             default:
-                $this->format = (new ScheduleManager($this->event))->setFormat();
+                $this->format = new ScheduleManager($this->event)->setFormat();
                 $this->checkIfPlayersCanBeUpdated();
         }
     }
@@ -96,7 +96,7 @@ class Schedule extends Component
     {
         $this->format = Format::query()->findOrFail($id);
         $this->switches->put('chooseFormat', false);
-        (new ScheduleManager($this->event))->checkThirdGame($this->format);
+        new ScheduleManager($this->event)->checkThirdGame($this->format);
     }
 
     #[On('format-set')]

@@ -15,7 +15,7 @@ class ScheduleConfirm extends Component
 
     public function mount(Event $event): void
     {
-        $this->event = (new LiveScoreUpdater($event))->getEventScores();
+        $this->event = new LiveScoreUpdater($event)->getEventScores();
     }
 
     #[On('echo:live-score,ScoreEvent')]
@@ -25,7 +25,7 @@ class ScheduleConfirm extends Component
             $this->event->id === $response['event_id'] &&
             app()->environment($response['environment'])
         ) {
-            $this->event = (new LiveScoreUpdater($this->event))->getEventScores();
+            $this->event = new LiveScoreUpdater($this->event)->getEventScores();
             $this->render();
         }
     }
@@ -38,7 +38,7 @@ class ScheduleConfirm extends Component
     #[On('refresh-list')]
     public function scoreUpdated(): void
     {
-        $this->event = (new LiveScoreUpdater($this->event))->getEventScores();
+        $this->event = new LiveScoreUpdater($this->event)->getEventScores();
         $this->render();
     }
 }

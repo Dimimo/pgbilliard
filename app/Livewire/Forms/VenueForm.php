@@ -30,12 +30,12 @@ class VenueForm extends Form
 
     public function rules(): array
     {
-        return (new VenueRequest())->rules($this->venue);
+        return new VenueRequest()->rules($this->venue);
     }
 
     public function messages(): array
     {
-        return (new VenueRequest())->messages();
+        return new VenueRequest()->messages();
     }
 
     public function setVenue(Venue $venue): void

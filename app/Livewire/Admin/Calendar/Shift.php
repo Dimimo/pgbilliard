@@ -27,7 +27,7 @@ class Shift extends Component
         $this->dates = Date::query()
             ->whereSeasonId($this->season->id)
             ->withCount(['events' => fn ($event) => $event->where('confirmed', 1)])
-            ->orderBy('date')
+            ->oldest('date')
             ->get();
         $this->mutable_dates = $this->dates->filter(fn ($date) => $date->events_count === 0);
         if ($this->mutable_dates->count() > 0) {

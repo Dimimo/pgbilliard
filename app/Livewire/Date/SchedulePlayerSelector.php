@@ -38,30 +38,30 @@ class SchedulePlayerSelector extends Component
 
         if (!$this->switches->get('chooseFormat')) {
             if (!$this->switches->get('confirmed')) {
-                [$this->home_players, $this->visit_players] = (new PlayerManager(
+                [$this->home_players, $this->visit_players] = new PlayerManager(
                     $this->event,
-                ))->getPlayersFromFinishedGame();
+                )->getPlayersFromFinishedGame();
             } else {
                 $this->dispatch('update-settings', specific: 'can-update-players')->to(
                     Schedule::class,
                 );
-                [$this->home_matrix, $this->visit_matrix] = (new ScheduleManager(
+                [$this->home_matrix, $this->visit_matrix] = new ScheduleManager(
                     $this->event,
-                ))->recreateMatrix();
-                [$this->home_players, $this->visit_players] = (new PlayerManager(
+                )->recreateMatrix();
+                [$this->home_players, $this->visit_players] = new PlayerManager(
                     $this->event,
-                ))->getPlayersFromUnfinishedGame();
+                )->getPlayersFromUnfinishedGame();
             }
         }
-        $this->format = (new ScheduleManager($this->event))->setFormat();
+        $this->format ??= new ScheduleManager($this->event)->setFormat();
     }
 
     public function formatIsSet(): void
     {
-        $this->format = (new ScheduleManager($this->event))->setFormat();
-        [$this->home_players, $this->visit_players] = (new PlayerManager(
+        $this->format = new ScheduleManager($this->event)->setFormat();
+        [$this->home_players, $this->visit_players] = new PlayerManager(
             $this->event,
-        ))->getPlayersFromUnfinishedGame();
+        )->getPlayersFromUnfinishedGame();
         $this->render();
     }
 
@@ -69,16 +69,16 @@ class SchedulePlayerSelector extends Component
     {
         // sometimes, when the page is long open or reloaded, the app loses these settings
         if ($this->switches->get('confirmed')) {
-            [$this->home_players, $this->visit_players] = (new PlayerManager(
+            [$this->home_players, $this->visit_players] = new PlayerManager(
                 $this->event,
-            ))->getPlayersFromFinishedGame();
+            )->getPlayersFromFinishedGame();
         } else {
-            [$this->home_matrix, $this->visit_matrix] = (new ScheduleManager(
+            [$this->home_matrix, $this->visit_matrix] = new ScheduleManager(
                 $this->event,
-            ))->recreateMatrix();
-            [$this->home_players, $this->visit_players] = (new PlayerManager(
+            )->recreateMatrix();
+            [$this->home_players, $this->visit_players] = new PlayerManager(
                 $this->event,
-            ))->getPlayersFromUnfinishedGame();
+            )->getPlayersFromUnfinishedGame();
         }
 
         return view('livewire.date.schedule-player-selector')->with([
@@ -143,7 +143,7 @@ class SchedulePlayerSelector extends Component
 
         foreach ($schedules as $schedule) {
             if ($player) {
-                (new Game())->updateOrCreate(
+                new Game()->updateOrCreate(
                     [
                         'schedule_id' => $schedule->id,
                         'event_id' => $this->event->id,
@@ -159,9 +159,9 @@ class SchedulePlayerSelector extends Component
             }
         }
 
-        [$this->home_matrix, $this->visit_matrix] = (new ScheduleManager(
+        [$this->home_matrix, $this->visit_matrix] = new ScheduleManager(
             $this->event,
-        ))->recreateMatrix();
+        )->recreateMatrix();
         $this->dispatch('player-selected')->to(ScheduleScoreTable::class);
         broadcast(new ScoreEvent($this->season->id, $this->event->id))->toOthers();
         $this->render();
@@ -182,13 +182,13 @@ class SchedulePlayerSelector extends Component
         if ($this->event->games()->count() === 0) {
             $this->redirectRoute('schedule.event', ['event' => $this->event], navigate: true);
         } else {
-            [$this->home_matrix, $this->visit_matrix] = (new ScheduleManager(
+            [$this->home_matrix, $this->visit_matrix] = new ScheduleManager(
                 $this->event,
-            ))->recreateMatrix();
-            [$this->home_players, $this->visit_players] = (new PlayerManager(
+            )->recreateMatrix();
+            [$this->home_players, $this->visit_players] = new PlayerManager(
                 $this->event,
-            ))->getPlayersFromUnfinishedGame();
-            (new ScheduleManager($this->event))->checkThirdGame($this->format);
+            )->getPlayersFromUnfinishedGame();
+            new ScheduleManager($this->event)->checkThirdGame($this->format);
             $this->dispatch('player-selected')->to(ScheduleScoreTable::class);
         }
     }

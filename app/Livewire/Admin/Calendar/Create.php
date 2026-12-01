@@ -56,7 +56,7 @@ class Create extends Component
         $this->dates = Date::query()
             ->whereSeasonId($this->season->id)
             ->with('events')
-            ->orderBy('date')
+            ->oldest('date')
             ->get();
         $this->last_date = $this->dates->last();
         $this->dateForm->setDate($this->last_date);
@@ -153,7 +153,7 @@ class Create extends Component
         $this->dates = Date::query()
             ->whereSeasonId($this->season->id)
             ->with('events')
-            ->orderBy('date')
+            ->oldest('date')
             ->get();
     }
 
@@ -173,7 +173,7 @@ class Create extends Component
         $this->dates = Date::query()
             ->whereSeasonId($this->season->id)
             ->with('events')
-            ->orderBy('date')
+            ->oldest('date')
             ->get();
         $this->events = $this->last_date->events;
         $this->form->reset(['venue_id', 'team1', 'team2']);

@@ -38,7 +38,7 @@ class Details extends Component
     {
         $this->date_ids ??= Date::query()
             ->whereSeasonId($this->season->id)
-            ->orderBy('date')
+            ->oldest('date')
             ->pluck('id')
             ->toArray();
         $this->event_ids ??= Event::query()

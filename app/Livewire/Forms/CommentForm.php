@@ -22,12 +22,12 @@ class CommentForm extends Form
 
     public function rules(): array
     {
-        return (new CommentRequest())->rules();
+        return new CommentRequest()->rules();
     }
 
     public function messages(): array
     {
-        return (new CommentRequest())->messages();
+        return new CommentRequest()->messages();
     }
 
     public function setComment(Comment $comment): void

@@ -26,12 +26,12 @@ class PostForm extends Form
 
     public function rules(): array
     {
-        return (new PostRequest())->rules();
+        return new PostRequest()->rules();
     }
 
     public function messages(): array
     {
-        return (new PostRequest())->messages();
+        return new PostRequest()->messages();
     }
 
     public function setPost(Post $post): void

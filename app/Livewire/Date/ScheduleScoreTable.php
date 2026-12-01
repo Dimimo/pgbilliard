@@ -34,11 +34,11 @@ class ScheduleScoreTable extends Component
     public function mount(Season $season, Event $event, Settings $switches): void
     {
         $this->season = $season;
-        $this->event = (new LiveScoreUpdater($event))->getEventScores();
+        $this->event = new LiveScoreUpdater($event)->getEventScores();
         $this->switches = $switches;
-        [$this->home_matrix, $this->visit_matrix] = (new ScheduleManager(
+        [$this->home_matrix, $this->visit_matrix] = new ScheduleManager(
             $this->event,
-        ))->recreateMatrix();
+        )->recreateMatrix();
         $this->dispatch('update-settings', specific: 'can-update-players')->to(Schedule::class);
     }
 
@@ -88,9 +88,9 @@ class ScheduleScoreTable extends Component
             ->get();
 
         // finally, update the day score in the event and log the event
-        $this->event = (new LiveScoreUpdater($this->event))->getEventScores();
+        $this->event = new LiveScoreUpdater($this->event)->getEventScores();
         $this->render();
-        (new LogGames())->logGameChanges($game);
+        new LogGames()->logGameChanges($game);
 
         dispatch(new \App\Jobs\UpdateRanks($this->season));
         $this->dispatch('update-settings', specific: 'can-update-players')->to(Schedule::class);
@@ -118,9 +118,9 @@ class ScheduleScoreTable extends Component
     #[On('player-selected')]
     public function playerSelected(): void
     {
-        [$this->home_matrix, $this->visit_matrix] = (new ScheduleManager(
+        [$this->home_matrix, $this->visit_matrix] = new ScheduleManager(
             $this->event,
-        ))->recreateMatrix();
+        )->recreateMatrix();
         $this->render();
     }
 

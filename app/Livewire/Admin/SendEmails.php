@@ -50,7 +50,6 @@ class SendEmails extends Component
         $this->body = 'A message for all ' . Str::ucfirst($this->group) . ":\n\n";
 
         match ($value) {
-            'players' => $this->getPlayers(),
             'captains' => $this->getCaptains(),
             'administrators' => $this->getAdmins(),
             default => $this->getPlayers(),

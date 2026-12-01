@@ -25,12 +25,12 @@ class DateForm extends Form
 
     public function rules(): array
     {
-        return (new DateRequest())->rules();
+        return new DateRequest()->rules();
     }
 
     public function messages(): array
     {
-        return (new DateRequest())->messages();
+        return new DateRequest()->messages();
     }
 
     public function setDate(PoolDate $pool_date): void
