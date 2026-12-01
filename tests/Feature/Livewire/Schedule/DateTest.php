@@ -44,7 +44,9 @@ it('checks if the schedule can be selected, admin login to bypass the time test'
         'user_id' => $admin->id
     ]);
 
-    \App\Models\Schedule::factory()->count(15)->create(['format_id' => $format1->id]);
+    \App\Models\Schedule::factory()->count(15)
+        ->sequence(fn ($sequence) => ['position' => $sequence->index + 1])
+        ->create(['format_id' => $format1->id]);
 
     Livewire::actingAs($admin)
         ->test(\App\Livewire\Date\Schedule::class, ['event' => $event])
@@ -129,6 +131,7 @@ it('applies a determined third double from a three-player format to the daily ga
         'players' => 3,
         'user_id' => $admin->id,
     ]);
+    $format->schedules()->delete();
     Livewire::test(\App\Livewire\Admin\Schedule\Create::class, ['format' => $format]);
 
     foreach ([true, false] as $home) {
@@ -141,7 +144,7 @@ it('applies a determined third double from a three-player format to the daily ga
         $slots->last()->update(['player' => 2]);
     }
 
-    (new ScheduleManager($event))->checkThirdGame($format);
+    new ScheduleManager($event)->checkThirdGame($format);
 
     $switches = collect([
         'confirmed' => false,
