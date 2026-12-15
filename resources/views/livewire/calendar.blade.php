@@ -58,7 +58,7 @@
                             @endif
                         </div>
 
-                        @if ($date->events && $date->events()->count() > 0)
+                        @if ($date->events && $date->events_count > 0)
                             <table class="mb-4 w-full">
                                 <thead class="whitespace-nowrap">
                                     <tr class="bg-gray-100">

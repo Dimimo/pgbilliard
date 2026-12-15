@@ -19,7 +19,8 @@ trait CalendarTrait
             ->with([
                 'events' => fn (Relation $q) => $q->with(['date', 'team_1', 'team_2']),
             ])
-            ->orderBy('date')
+            ->withCount('events')
+            ->oldest('date')
             ->get();
     }
 }
