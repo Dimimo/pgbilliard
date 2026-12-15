@@ -272,9 +272,7 @@ Route::middleware(['auth', 'admin'])->get('justfortesting', fn () => view('pages
  */
 if (app()->environment('local')) {
     Route::prefix('mailable')->group(function (): void {
-        Route::get('date/{date}', function (Date $date) {
-            return new \App\Mail\DayScoresConfirmed($date);
-        })->middleware('season.visible:date,season');
+        Route::get('date/{date}', fn (Date $date) => new \App\Mail\DayScoresConfirmed($date))->middleware('season.visible:date,season');
 
         Route::get('date/{date}/admin', function (Date $date) {
             $send_to = ['Joe Doe', 'Jane Doe'];
@@ -300,9 +298,7 @@ if (app()->environment('local')) {
         });
 
         // try with /mailable/game-reminder/391/285
-        Route::get('game-reminder/{date}/{team}', function (Date $date, Team $team) {
-            return new \App\Mail\PlayDayEmailReminder($date, $team);
-        })->middleware([
+        Route::get('game-reminder/{date}/{team}', fn (Date $date, Team $team) => new \App\Mail\PlayDayEmailReminder($date, $team))->middleware([
             'season.visible:date,season',
             'season.visible:team,season',
         ]);

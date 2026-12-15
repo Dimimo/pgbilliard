@@ -58,7 +58,7 @@ class ExtractLangText extends Command
                     $translations = \Illuminate\Support\Facades\File::json($outputFile);
                 }
             }
-            unlink($outputFile);
+            \Illuminate\Support\Facades\File::delete($outputFile);
         }
 
         // Find all files in app, routes, and resources/views directories

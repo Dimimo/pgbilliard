@@ -24,7 +24,7 @@ class EnsureSeasonIsVisible
                 abort(404);
             }
 
-            return redirect()->route('scoreboard');
+            return to_route('scoreboard');
         }
 
         $this->setCurrentSeason($request, $season);

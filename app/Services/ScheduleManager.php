@@ -50,7 +50,7 @@ class ScheduleManager
                     'position' => 15,
                     'home' => $schedule->home,
                 ];
-                (new Game())->updateOrCreate($values);
+                new Game()->updateOrCreate($values);
             }
             return $this->event->refresh();
         }

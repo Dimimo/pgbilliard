@@ -19,7 +19,7 @@ class CreateLivewireTestCommand extends Command
 
         $this->components->success('Starting');
 
-        foreach ((new Finder())->in($paths)->files() as $file) {
+        foreach (new Finder()->in($paths)->files() as $file) {
             $component = ucfirst(
                 trim(str_replace([realpath(base_path()), '.php'], '', $file->getRealPath()), '/'),
             );

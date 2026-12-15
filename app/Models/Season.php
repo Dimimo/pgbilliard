@@ -50,7 +50,11 @@ class Season extends Model
             ->exists();
     }
 
-    public function scopeVisibleTo(Builder $query, ?User $user): Builder
+    /**
+     * @param Builder<static> $query
+     * @return Builder<static>
+     */
+    protected function scopeVisibleTo(Builder $query, ?User $user): Builder
     {
         if ($user?->isAdmin()) {
             return $query;

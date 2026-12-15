@@ -20,7 +20,7 @@ class Consolidator
     public function consolidate(): bool
     {
         $this->event->update(['confirmed' => true]);
-        (new LogConsolidate($this->event))->message();
+        new LogConsolidate($this->event)->message();
         // let the others know the game is finished with a final score
         broadcast(new ScoreEvent($this->event->date->season_id, $this->event->id))->toOthers();
 
@@ -53,7 +53,7 @@ class Consolidator
             count($send_to) .
             ' emails have been sent';
 
-        (new LogConsolidate($this->event))->buildLogChannel()->info($message);
+        new LogConsolidate($this->event)->buildLogChannel()->info($message);
 
         date_default_timezone_set(config('app.timezone'));
     }
