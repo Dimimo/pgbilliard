@@ -18,7 +18,7 @@ try {
         // uncomment to reach your current PHP version
         ->withPhpSets(php85: true)
         ->withSets([
-            RectorConfig::configure()->withComposerBased(laravel: true),
+            //RectorConfig::configure()->withComposerBased(laravel: true),
             \RectorLaravel\Set\LaravelSetList::LARAVEL_CODE_QUALITY,
             \RectorLaravel\Set\LaravelSetList::LARAVEL_ARRAYACCESS_TO_METHOD_CALL,
             \RectorLaravel\Set\LaravelSetList::LARAVEL_FACTORIES,
