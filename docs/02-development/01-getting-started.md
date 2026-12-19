@@ -4,7 +4,7 @@
 
 Before you begin, ensure you have the following installed:
 
-- **PHP 8.3 or higher**
+- **PHP 8.5**
 - **Composer** (latest version)
 - **Node.js 18+ and npm**
 - **MySQL 8.0+ or MariaDB 10.5+**

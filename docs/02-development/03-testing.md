@@ -513,43 +513,43 @@ name: Tests
 on: [push, pull_request]
 
 jobs:
-  test:
-    runs-on: ubuntu-latest
+    test:
+        runs-on: ubuntu-latest
 
-    services:
-      mysql:
-        image: mysql:8.0
-        env:
-          MYSQL_ALLOW_EMPTY_PASSWORD: yes
-          MYSQL_DATABASE: testing
-        ports:
-          - 3306:3306
+        services:
+            mysql:
+                image: mysql:8.0
+                env:
+                    MYSQL_ALLOW_EMPTY_PASSWORD: yes
+                    MYSQL_DATABASE: testing
+                ports:
+                    - 3306:3306
 
-      redis:
-        image: redis:6
-        ports:
-          - 6379:6379
+            redis:
+                image: redis:6
+                ports:
+                    - 6379:6379
 
-    steps:
-      - uses: actions/checkout@v3
+        steps:
+            - uses: actions/checkout@v3
 
-      - name: Setup PHP
-        uses: shivammathur/setup-php@v2
-        with:
-          php-version: '8.3'
-          extensions: mbstring, pdo, pdo_mysql, redis
+            - name: Setup PHP
+              uses: shivammathur/setup-php@v2
+              with:
+                  php-version: '8.5'
+                  extensions: mbstring, pdo, pdo_mysql, redis
 
-      - name: Install Composer Dependencies
-        run: composer install --prefer-dist --no-interaction
+            - name: Install Composer Dependencies
+              run: composer install --prefer-dist --no-interaction
 
-      - name: Copy .env
-        run: cp .env.testing .env
+            - name: Copy .env
+              run: cp .env.testing .env
 
-      - name: Generate Key
-        run: php artisan key:generate
+            - name: Generate Key
+              run: php artisan key:generate
 
-      - name: Run Tests
-        run: php artisan test --parallel
+            - name: Run Tests
+              run: php artisan test --parallel
 ```
 
 ## Test Coverage

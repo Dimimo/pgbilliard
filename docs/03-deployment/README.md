@@ -25,7 +25,7 @@ The application uses a simple, single-branch deployment strategy:
 
 ## Production Requirements
 
-- **PHP 8.3+**
+- **PHP 8.5**
 - **MySQL 8.0+ or MariaDB 10.5+**
 - **Redis 6.0+**
 - **Nginx or Apache**

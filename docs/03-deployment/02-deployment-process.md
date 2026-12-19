@@ -98,7 +98,7 @@ sudo systemctl restart pgbilliard-queue
 sudo systemctl restart pgbilliard-reverb
 
 # Reload PHP-FPM
-sudo systemctl reload php8.3-fpm
+sudo systemctl reload php8.5-fpm
 
 # Reload Nginx (if config changed)
 sudo systemctl reload nginx
@@ -175,7 +175,7 @@ php artisan optimize
 # Restart services
 sudo systemctl restart pgbilliard-queue
 sudo systemctl restart pgbilliard-reverb
-sudo systemctl reload php8.3-fpm
+sudo systemctl reload php8.5-fpm
 
 # Disable maintenance mode
 php artisan up
@@ -246,7 +246,7 @@ php artisan down
 git pull origin main
 php artisan config:clear
 php artisan config:cache
-sudo systemctl reload php8.3-fpm
+sudo systemctl reload php8.5-fpm
 sudo systemctl restart pgbilliard-queue
 sudo systemctl restart pgbilliard-reverb
 php artisan up
@@ -314,14 +314,14 @@ For zero-downtime deployments, use a blue-green strategy:
 ### Setup
 
 1. Create two application directories:
-   - `/var/www/pgbilliard-blue`
-   - `/var/www/pgbilliard-green`
+    - `/var/www/pgbilliard-blue`
+    - `/var/www/pgbilliard-green`
 
 2. Symlink current:
 
-   ```bash
-   ln -s /var/www/pgbilliard-blue /var/www/pgbilliard-current
-   ```
+    ```bash
+    ln -s /var/www/pgbilliard-blue /var/www/pgbilliard-current
+    ```
 
 3. Point Nginx to `/var/www/pgbilliard-current`
 
@@ -370,7 +370,7 @@ sudo systemctl status pgbilliard-queue
 sudo systemctl status pgbilliard-reverb
 
 # PHP-FPM
-sudo systemctl status php8.3-fpm
+sudo systemctl status php8.5-fpm
 
 # Nginx
 sudo systemctl status nginx
@@ -514,7 +514,7 @@ tail -f storage/logs/laravel.log
 tail -f /var/log/nginx/pgbilliard-error.log
 
 # Check PHP-FPM logs
-tail -f /var/log/php8.3-fpm.log
+tail -f /var/log/php8.5-fpm.log
 
 # Verify file permissions
 sudo chown -R pgbilliard:www-data storage bootstrap/cache
@@ -533,11 +533,11 @@ php artisan optimize
 
 ```bash
 # Enable opcache
-sudo nano /etc/php/8.3/fpm/php.ini
+sudo nano /etc/php/8.5/fpm/php.ini
 # Set: opcache.enable=1
 
 # Restart PHP-FPM
-sudo systemctl restart php8.3-fpm
+sudo systemctl restart php8.5-fpm
 
 # Check for N+1 queries in logs
 # Add eager loading where needed
@@ -572,22 +572,22 @@ Create `.github/workflows/deploy.yml`:
 name: Deploy
 
 on:
-  push:
-    branches: [main]
+    push:
+        branches: [main]
 
 jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Deploy to Production
-        uses: appleboy/ssh-action@master
-        with:
-          host: ${{ secrets.HOST }}
-          username: ${{ secrets.USERNAME }}
-          key: ${{ secrets.SSH_KEY }}
-          script: |
-            cd /var/www/pgbilliard
-            ./deploy.sh
+    deploy:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Deploy to Production
+              uses: appleboy/ssh-action@master
+              with:
+                  host: ${{ secrets.HOST }}
+                  username: ${{ secrets.USERNAME }}
+                  key: ${{ secrets.SSH_KEY }}
+                  script: |
+                      cd /var/www/pgbilliard
+                      ./deploy.sh
 ```
 
 ### Deploy Webhooks

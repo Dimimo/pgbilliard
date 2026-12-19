@@ -24,7 +24,7 @@ tail -f storage/logs/laravel.log | grep -E "ERROR|WARNING"
 # Check all services
 sudo systemctl status pgbilliard-queue
 sudo systemctl status pgbilliard-reverb
-sudo systemctl status php8.3-fpm
+sudo systemctl status php8.5-fpm
 sudo systemctl status nginx
 sudo systemctl status redis-server
 sudo systemctl status mysql
@@ -187,10 +187,10 @@ sudo apt update
 sudo apt upgrade -y
 
 # Update PHP
-sudo apt install -y php8.3
+sudo apt install -y php8.5
 
 # Restart services after updates
-sudo systemctl restart php8.3-fpm
+sudo systemctl restart php8.5-fpm
 sudo systemctl restart nginx
 ```
 
@@ -373,7 +373,7 @@ Create `/usr/local/bin/check-services.sh`:
 ```bash
 #!/bin/bash
 
-services=("pgbilliard-queue" "pgbilliard-reverb" "php8.3-fpm" "nginx" "mysql" "redis-server")
+services=("pgbilliard-queue" "pgbilliard-reverb" "php8.5-fpm" "nginx" "mysql" "redis-server")
 
 for service in "${services[@]}"; do
     if ! systemctl is-active --quiet "$service"; then
@@ -550,7 +550,7 @@ php -i | grep opcache.enable
 
 Should show `opcache.enable => On => On`
 
-Configure OPcache in `/etc/php/8.3/fpm/php.ini`:
+Configure OPcache in `/etc/php/8.5/fpm/php.ini`:
 
 ```ini
 opcache.enable=1
@@ -616,7 +616,7 @@ maxmemory-policy allkeys-lru
 ### Application Not Loading
 
 1. Check Nginx: `sudo systemctl status nginx`
-2. Check PHP-FPM: `sudo systemctl status php8.3-fpm`
+2. Check PHP-FPM: `sudo systemctl status php8.5-fpm`
 3. Check logs: `tail -f /var/log/nginx/pgbilliard-error.log`
 4. Verify file permissions
 5. Check `.env` configuration

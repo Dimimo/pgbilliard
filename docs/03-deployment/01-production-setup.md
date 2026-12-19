@@ -21,7 +21,7 @@
 ### Software Requirements
 
 - **Operating System**: Ubuntu 22.04 LTS or 24.04 LTS (recommended)
-- **PHP**: 8.3 or higher
+- **PHP**: 8.5
 - **MySQL**: 8.0+ or MariaDB 10.5+
 - **Redis**: 6.0+
 - **Nginx**: Latest stable or Apache 2.4+
@@ -38,7 +38,7 @@ sudo apt update
 sudo apt upgrade -y
 ```
 
-### 2. Install PHP 8.3 and Extensions
+### 2. Install PHP 8.5 and Extensions
 
 ```bash
 # Add PHP repository
@@ -46,9 +46,9 @@ sudo add-apt-repository ppa:ondrej/php -y
 sudo apt update
 
 # Install PHP and required extensions
-sudo apt install -y php8.3 php8.3-fpm php8.3-cli php8.3-mysql \
-    php8.3-redis php8.3-curl php8.3-mbstring php8.3-xml \
-    php8.3-zip php8.3-gd php8.3-bcmath php8.3-intl
+sudo apt install -y php8.5 php8.5-fpm php8.5-cli php8.5-mysql \
+    php8.5-redis php8.5-curl php8.5-mbstring php8.5-xml \
+    php8.5-zip php8.5-gd php8.5-bcmath php8.5-intl
 
 # Verify installation
 php -v
@@ -343,7 +343,7 @@ server {
     }
 
     location ~ \.php$ {
-        fastcgi_pass unix:/var/run/php/php8.3-fpm.sock;
+        fastcgi_pass unix:/var/run/php/php8.5-fpm.sock;
         fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
         include fastcgi_params;
         fastcgi_hide_header X-Powered-By;

@@ -9,27 +9,27 @@ Welcome to the comprehensive documentation for the Puerto Galera Billiard League
 Learn about the system architecture, design patterns, and technical decisions.
 
 - [Overview](01-architecture/README.md)
-  - [System Overview](01-architecture/01-overview.md) - High-level architecture and technology stack
-  - [Design Patterns](01-architecture/02-patterns.md) - Architectural patterns and decisions
-  - [Data Layer](01-architecture/03-data-layer.md) - Database schema and models
+    - [System Overview](01-architecture/01-overview.md) - High-level architecture and technology stack
+    - [Design Patterns](01-architecture/02-patterns.md) - Architectural patterns and decisions
+    - [Data Layer](01-architecture/03-data-layer.md) - Database schema and models
 
 ### 2. Development
 
 Everything you need to know about developing the application.
 
 - [Overview](02-development/README.md)
-  - [Getting Started](02-development/01-getting-started.md) - Local development setup
-  - [Development Workflows](02-development/02-workflows.md) - Common development tasks
-  - [Testing](02-development/03-testing.md) - Testing strategy and best practices
+    - [Getting Started](02-development/01-getting-started.md) - Local development setup
+    - [Development Workflows](02-development/02-workflows.md) - Common development tasks
+    - [Testing](02-development/03-testing.md) - Testing strategy and best practices
 
 ### 3. Deployment
 
 Production deployment and server configuration.
 
 - [Overview](03-deployment/README.md)
-  - [Production Setup](03-deployment/01-production-setup.md) - Server requirements and setup
-  - [Deployment Process](03-deployment/02-deployment-process.md) - Deployment procedures
-  - [Maintenance](03-deployment/03-maintenance.md) - Ongoing maintenance tasks
+    - [Production Setup](03-deployment/01-production-setup.md) - Server requirements and setup
+    - [Deployment Process](03-deployment/02-deployment-process.md) - Deployment procedures
+    - [Maintenance](03-deployment/03-maintenance.md) - Ongoing maintenance tasks
 
 ### 4. API
 
@@ -78,10 +78,10 @@ The Puerto Galera Billiard League is a Laravel-based web application designed to
 
 ### Technology Stack
 
-- **Backend**: Laravel 12, PHP 8.3
-- **Frontend**: Livewire 3, Tailwind CSS, Alpine.js
+- **Backend**: Laravel 13, PHP 8.5
+- **Frontend**: Livewire 4, Tailwind CSS, Alpine.js
 - **Database**: MySQL 8.0+
-- **Cache/Queue**: Redis 6.0+
+- **Cache/Queue**: Redis 9.0+
 - **Real-time**: Laravel Reverb
 - **Storage**: AWS S3
 - **Testing**: Pest PHP

@@ -76,8 +76,8 @@ The Puerto Galera Billiard League application is a web-based platform designed t
 
 ### Backend Framework
 
-- **Laravel 12**: PHP framework providing routing, ORM, authentication, and more
-- **PHP 8.3**: Latest PHP version with modern syntax and performance improvements
+- **Laravel 13**: PHP framework providing routing, ORM, authentication, and more
+- **PHP 8.5**: Latest PHP version with modern syntax and performance improvements
 
 ### Frontend Technologies
 
@@ -88,15 +88,13 @@ The Puerto Galera Billiard League application is a web-based platform designed t
 
 ### Real-time Communication
 
-- **Laravel Reverb**: First-party WebSocket server for Laravel
 - **Ably**: Cloud-based pub/sub messaging service
 - **Broadcasting**: Laravel's event broadcasting system
 
 ### Data & Storage
 
 - **MySQL/MariaDB**: Primary database for structured data
-- **Redis**: In-memory data structure store for caching and queues
-- **AWS S3**: Object storage for files and assets
+- **AWS S3**: Object storage for files and assets (same protocol, works with Linode)
 - **Flysystem**: Filesystem abstraction layer
 
 ### Authentication & Security
@@ -194,9 +192,9 @@ The application uses Livewire as the primary frontend framework because:
 The application is designed to run on:
 
 - **Web Server**: Apache/Nginx
-- **PHP**: Version 8.3 or higher
+- **PHP**: Version 8.5
 - **Database**: MySQL 8.0+ or MariaDB 10.5+
-- **Cache/Queue**: Redis 6.0+
+- **Cache/Queue**: Redis 9.0+
 - **Storage**: AWS S3 or compatible service
 
 ## Non-Goals
